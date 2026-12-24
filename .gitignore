@@ -1,0 +1,27 @@
+# 虚拟环境
+venv/
+.venv/
+env/
+
+# 缓存
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# 模型权重、训练输出
+*.pt
+*.pth
+*.weights
+runs/
+weights/
+
+# 数据集
+data/
+datasets/
+
+# 环境变量、配置
+.env
+.idea/
+.vscode/
