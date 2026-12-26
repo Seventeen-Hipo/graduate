@@ -1,0 +1,6 @@
+# 保留标准化数据集与类别定义。将新模型和新论文结果分开存放。
+runs: runs/repeat
+results: results_repeat
+train:
+  batch: 4
+  nbs: 64

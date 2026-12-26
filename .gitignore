@@ -9,19 +9,67 @@ __pycache__/
 *.pyo
 *.pyd
 .ipynb_checkpoints/
+*.cache
+.pytest_cache/
+*.tmp
+.ruff_cache/
+*.log
 
 # 模型权重、训练输出
 *.pt
 *.pth
 *.weights
+*.onnx
+*.ckpt
 runs/
 weights/
+results/
+results_repeat/
+deliverables/
 
-# 数据集
+# 数据集、样图及逐图复核记录。src/data 是 Python 源码。
 data/
+!src/data/
+!src/data/*.py
 datasets/
+examples/
+/configs/review.yaml
+/configs/examples.yaml
+*.csv
+*.npz
+*.npy
+*.zip
+*.7z
+*.rar
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# 本地论文与运行结果说明。GitHub 使用 .github/README.md。
+/README.md
+/PLAN.md
+/docs/conclusion.md
+/docs/data.md
+/docs/method.md
+/docs/progress.md
+/question_file/
+*.docx
+*.pptx
+*.xlsx
+
+# 仅用于生成本地论文和展示图的脚本，保留测试所需的分析模块。
+/report.py
+/src/reporting/architecture.py
+/src/reporting/charts.py
+/src/reporting/dataset.py
+/src/reporting/diagnostics.py
+/src/reporting/refine.py
+/src/reporting/report.py
 
 # 环境变量、配置
 .env
+.env.*
+!.env.example
 .idea/
 .vscode/

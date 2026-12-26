@@ -1,0 +1,72 @@
+seed: 42
+dataset: datasets/fruit12
+runs: runs/experiment
+results: results
+weights: weights/yolov8s.pt
+device: auto
+imgsz: 640
+finetune:
+  initial: null
+  freeze: 9
+  repeat_below: 288
+  max_repeat: 3
+data:
+  sources:
+    fruits:
+      file: datasets/fruits.zip
+      ids: [0, 1, 9, 5, 14, 12, 7, 6, 15, 11, 10, null]
+      url: https://universe.roboflow.com/dinos-workspace-sw3ac/fruits-qgkia-czciz/dataset/2
+      license: CC BY 4.0
+    lvis:
+      file: datasets/lvis.zip
+      ids: [1, 6, 44, 32, 57, 51, null, 36, 61, 48, 47, 37]
+      url: https://www.kaggle.com/datasets/henningheyen/lvis-fruits-and-vegetables-dataset
+      license: Kaggle 页面标示 MIT，原图权利以原始来源为准
+  ratios: [0.70, 0.20, 0.10]
+  overlap: 0.25
+  review: configs/review.yaml
+  scenes: configs/scenes.csv
+train:
+  epochs: 80
+  patience: 20
+  batch: 4
+  nbs: 64
+  workers: 0
+  optimizer: SGD
+  lr0: 0.01
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 3.0
+  cos_lr: true
+  mosaic: 0.8
+  close_mosaic: 10
+  mixup: 0.1
+  hsv_h: 0.015
+  hsv_s: 0.5
+  hsv_v: 0.4
+  fliplr: 0.5
+  degrees: 8.0
+  translate: 0.1
+  scale: 0.4
+occlusion:
+  probability: 0.25
+  max_fraction: 0.35
+post:
+  max_det: 600
+  conf: 0.25
+  floor: 0.001
+  iou: 0.7
+  sigma: 0.5
+  dup_iou: 0.85
+  dup_dist: 0.10
+  rescue_conf: 0.18
+  rescue_dist: 0.22
+tune:
+  epochs: 12
+  rates: [0.005, 0.01]
+  sigmas: [0.3, 0.5, 0.7]
+benchmark:
+  warmup: 50
+  repeats: 3
+  bootstrap: 10000

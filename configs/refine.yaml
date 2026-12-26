@@ -1,0 +1,24 @@
+# 单独的第二阶段。沿用基线最佳 EMA、同一划分和相同 AP 口径。
+runs: runs/refine
+results: results/refine
+finetune:
+  initial: runs/experiment/baseline/weights/best.pt
+train:
+  epochs: 5
+  patience: 5
+  batch: 6
+  nbs: 48
+  lr0: 0.0009
+  lrf: 0.1
+  warmup_epochs: 0.0
+  mosaic: 0.0
+  close_mosaic: 0
+  mixup: 0.0
+  hsv_h: 0.008
+  hsv_s: 0.3
+  hsv_v: 0.25
+  degrees: 4.0
+  translate: 0.05
+  scale: 0.22
+occlusion:
+  probability: 0.0

@@ -1,0 +1,8 @@
+# 实验摘要按文件字节校验，保留复核记录与原始测量文件的换行格式。
+configs/review.yaml -text
+configs/scenes.csv -text
+results/raw/** -text
+results/refine/raw/** -text
+*.npz binary
+*.png binary
+*.jpg binary

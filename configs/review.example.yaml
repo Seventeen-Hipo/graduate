@@ -1,0 +1,7 @@
+# 复制为 configs/review.yaml 后按自己的数据填写。图片编号来自源包内 JPG 路径的排序。
+groups: []
+exclude: []
+remove_boxes: {}
+add_boxes: {}
+background: []
+keep_units: []
